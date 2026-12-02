@@ -57,7 +57,7 @@ button{-webkit-tap-highlight-color:transparent}
  .acc-panel{padding-left:0!important}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "KLDREAM", "legalName": "케이엘드림 주식회사", "url": "https://kldream.co.kr/", "logo": "https://kldream.co.kr/images/icon-512.png", "foundingDate": "2026-10-23", "taxID": "508-81-44461", "address": {"@type": "PostalAddress", "addressRegion": "충청남도", "addressLocality": "천안시 서북구", "streetAddress": "두정로 230, 4층 407", "addressCountry": "KR"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+82-10-5352-1302", "email": "dadream11@naver.com", "contactType": "sales", "availableLanguage": "ko"}, "brand": [{"@type": "Brand", "name": "미소드림"}, {"@type": "Brand", "name": "파머스미소"}, {"@type": "Brand", "name": "땡스미트"}, {"@type": "Brand", "name": "보라씨네"}, {"@type": "Brand", "name": "B:ON"}]}, {"@type": "Service", "name": "B:ON 통합 판매·마케팅 구독 서비스", "provider": {"@type": "Organization", "name": "KLDREAM"}, "areaServed": "KR", "description": "스마트스토어·쿠팡 운영, 광고, 상세페이지 디자인, 블로그·인스타그램 콘텐츠, AI 검색 대응을 하나로 묶은 월 구독 서비스", "offers": [{"@type": "Offer", "name": "B:ON BASIC", "price": "700000", "priceCurrency": "KRW"}, {"@type": "Offer", "name": "B:ON PLUS", "price": "1000000", "priceCurrency": "KRW"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "KLDREAM", "legalName": "케이엘드림 주식회사", "url": "https://kldream.co.kr/", "logo": "https://kldream.co.kr/images/icon-512.png", "foundingDate": "2026-10-23", "taxID": "508-81-44461", "address": {"@type": "PostalAddress", "addressRegion": "충청남도", "addressLocality": "천안시 서북구", "streetAddress": "두정로 230, 4층 407", "addressCountry": "KR"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+82-10-5352-1302", "email": "kldream.co@gmail.com", "contactType": "sales", "availableLanguage": "ko"}, "brand": [{"@type": "Brand", "name": "미소드림"}, {"@type": "Brand", "name": "파머스미소"}, {"@type": "Brand", "name": "땡스미트"}, {"@type": "Brand", "name": "보라씨네"}, {"@type": "Brand", "name": "B:ON"}]}, {"@type": "Service", "name": "B:ON 통합 판매·마케팅 구독 서비스", "provider": {"@type": "Organization", "name": "KLDREAM"}, "areaServed": "KR", "description": "스마트스토어·쿠팡 운영, 광고, 상세페이지 디자인, 블로그·인스타그램 콘텐츠, AI 검색 대응을 하나로 묶은 월 구독 서비스", "offers": [{"@type": "Offer", "name": "B:ON BASIC", "price": "700000", "priceCurrency": "KRW"}, {"@type": "Offer", "name": "B:ON PLUS", "price": "1000000", "priceCurrency": "KRW"}]}]}</script>
 </head>
 <body>
 
@@ -746,7 +746,7 @@ button{-webkit-tap-highlight-color:transparent}
 <p style="margin: 0 0 32px; color: #D6E4EC">무료 쇼핑몰 진단 및 운영 상담.<br>쇼핑몰 주소와 대표 상품 1~3개를 준비해주세요.</p>
 <p style="margin: 0; font-weight: 700">이상규 본부장</p>
 <p style="margin: 0"><a href="tel:010-5352-1302" style="color: #fff">010-5352-1302</a></p>
-<p style="margin: 0"><a href="mailto:dadream11@naver.com" style="color: #fff">dadream11@naver.com</a></p>
+<p style="margin: 0"><a href="mailto:kldream.co@gmail.com" style="color: #fff">kldream.co@gmail.com</a></p>
 </div>
 <div style="flex: 2 1 600px; min-width: 0">
 <div id="form-wrap">
@@ -790,7 +790,7 @@ button{-webkit-tap-highlight-color:transparent}
 
 <script>
 // 상담 신청 접수처 주소. 비어 있으면 이메일 앱으로 보냅니다.
-var FORM_ENDPOINT = '';
+var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbziMV2D70-3-1NqZ01APF8w2dfbsMdKSIKf0ZCyMp_6Ou6CpmAGy0fzgsHIMa6M3YL9TQ/exec';
 
 (function(){
   // 사업영역 펼치기
@@ -846,11 +846,11 @@ var FORM_ENDPOINT = '';
     function done(){ document.getElementById('form-wrap').hidden = true; document.getElementById('form-done').hidden = false; form.reset(); }
     if (!FORM_ENDPOINT) { // 접수처 연결 전: 이메일 앱으로 보내기
       var lines = ['기업명: '+payload.company,'담당자: '+payload.name,'연락처: '+payload.phone,'쇼핑몰 주소: '+payload.mall,'관심 서비스: '+(payload.service||''),'','상담 내용:',payload.message||''];
-      location.href = 'mailto:dadream11@naver.com?subject=' + encodeURIComponent('[KLDREAM 홈페이지] 상담 신청 - '+payload.company) + '&body=' + encodeURIComponent(lines.join('\n'));
-      done(); var t=document.querySelector('#form-done p'); if(t) t.textContent='이메일 앱이 열리면 전송 버튼을 눌러 주세요. 메일 앱이 열리지 않으면 dadream11@naver.com 또는 010-5352-1302로 연락 부탁드립니다.'; return;
+      location.href = 'mailto:kldream.co@gmail.com?subject=' + encodeURIComponent('[KLDREAM 홈페이지] 상담 신청 - '+payload.company) + '&body=' + encodeURIComponent(lines.join('\n'));
+      done(); var t=document.querySelector('#form-done p'); if(t) t.textContent='이메일 앱이 열리면 전송 버튼을 눌러 주세요. 메일 앱이 열리지 않으면 kldream.co@gmail.com 또는 010-5352-1302로 연락 부탁드립니다.'; return;
     }
     btn.disabled = true; btn.textContent = '보내는 중…';
-    fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
+    fetch(FORM_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
       .then(function(){ done(); })
       .catch(function(){ alert('전송에 실패했습니다. 010-5352-1302로 연락 부탁드립니다.'); })
       .finally(function(){ btn.disabled = false; btn.textContent = '무료 진단 신청하기 →'; });
