@@ -70,15 +70,24 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbziMV2D70-3-1NqZ01A
       if (!FORM_ENDPOINT) {
         var body = '유형: ' + p.service + '\n기업명: ' + p.company + '\n담당자: ' + p.name + '\n연락처: ' + p.phone + '\n쇼핑몰 주소: ' + p.mall + '\n\n' + (p.message || '');
         location.href = 'mailto:kldream.co@gmail.com?subject=' + encodeURIComponent('[KLDREAM 홈페이지] ' + p.service + ' - ' + p.company) + '&body=' + encodeURIComponent(body);
-        done(); var t = doneBox.querySelector('.form-done-text'); if (t) t.textContent = '이메일 앱이 열리면 전송 버튼을 눌러 주세요. 메일 앱이 열리지 않으면 kldream.co@gmail.com 또는 010-5352-1302로 연락 부탁드립니다.';
+        done(); var t = doneBox.querySelector('.form-done-text'); if (t) t.textContent = '이메일 앱이 열리면 전송 버튼을 눌러 주세요. 메일 앱이 열리지 않으면 kldream.co@gmail.com로 연락 부탁드립니다.';
         return;
       }
       btn.disabled = true; btn.textContent = '보내는 중…';
       fetch(FORM_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(p) })
         .then(function(){ done(); })
-        .catch(function(){ alert('전송에 실패했습니다. 010-5352-1302로 연락 부탁드립니다.'); })
+        .catch(function(){ alert('전송에 실패했습니다. kldream.co@gmail.com으로 연락 부탁드립니다.'); })
         .finally(function(){ btn.disabled = false; btn.textContent = label; });
     });
     area.querySelector('.form-reset').addEventListener('click', function(){ doneBox.hidden = true; wrap.hidden = false; });
   });
+})();
+/* 카카오톡 채널 상담 버튼 (모든 페이지 오른쪽 아래) */
+(function(){
+  var KAKAO_URL = 'https://pf.kakao.com/_WQkeX/chat';
+  var a = document.createElement('a');
+  a.className = 'kakao-float'; a.href = KAKAO_URL; a.target = '_blank'; a.rel = 'noopener';
+  a.setAttribute('aria-label', '카카오톡으로 상담하기');
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.82 1.87 5.29 4.69 6.69l-.96 3.53c-.08.31.26.56.53.38l4.17-2.77c.51.06 1.03.09 1.57.09 5.52 0 10-3.54 10-7.92S17.52 3 12 3z"/></svg><span>카톡 상담</span>';
+  document.body.appendChild(a);
 })();
