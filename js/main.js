@@ -45,26 +45,40 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbziMV2D70-3-1NqZ01A
       });
     });
   });
-  // 상담 신청
-  var form = document.getElementById('consult-form');
-  if (form) form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = form.querySelector('button[type="submit"]');
-    var fd = new FormData(form), payload = {};
-    fd.forEach(function(v,k){ payload[k]=v; });
-    payload.submittedAt = new Date().toISOString();
-    function done(){ document.getElementById('form-wrap').hidden = true; document.getElementById('form-done').hidden = false; form.reset(); }
-    if (!FORM_ENDPOINT) { // 접수처 연결 전: 이메일 앱으로 보내기
-      var lines = ['기업명: '+payload.company,'담당자: '+payload.name,'연락처: '+payload.phone,'쇼핑몰 주소: '+payload.mall,'관심 서비스: '+(payload.service||''),'','상담 내용:',payload.message||''];
-      location.href = 'mailto:kldream.co@gmail.com?subject=' + encodeURIComponent('[KLDREAM 홈페이지] 상담 신청 - '+payload.company) + '&body=' + encodeURIComponent(lines.join('\n'));
-      done(); var t=document.querySelectorAll('#form-done p')[1]; if(t) t.textContent='이메일 앱이 열리면 전송 버튼을 눌러 주세요. 메일 앱이 열리지 않으면 kldream.co@gmail.com 또는 010-5352-1302로 연락 부탁드립니다.'; return;
-    }
-    btn.disabled = true; btn.textContent = '보내는 중…';
-    fetch(FORM_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
-      .then(function(){ done(); })
-      .catch(function(){ alert('전송에 실패했습니다. 010-5352-1302로 연락 부탁드립니다.'); })
-      .finally(function(){ btn.disabled = false; btn.textContent = '무료 진단 신청하기 →'; });
+  // 상담 문의 · 무료 진단 신청서 (같은 구글 시트로 접수, '관심 서비스' 칸 앞에 [유형] 표시)
+  function vals(form, name){ return Array.prototype.map.call(form.querySelectorAll('input[name="'+name+'"]:checked'), function(i){ return i.value; }); }
+  document.querySelectorAll('form.lead-form').forEach(function(form){
+    var area = form.closest('.form-area');
+    var wrap = area.querySelector('.form-wrap'), doneBox = area.querySelector('.form-done');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
+      var fd = new FormData(form), p = {};
+      fd.forEach(function(v,k){ if (k !== 'channel' && k !== 'concern') p[k] = v; });
+      if (form.dataset.type === 'diagnosis') {
+        p.service = '[무료 진단] 채널: ' + (vals(form,'channel').join(', ') || '-');
+        p.message = '대표 상품: ' + (p.products || '-') + '\n고민: ' + (vals(form,'concern').join(', ') || '-') + '\n메모: ' + (p.message || '-');
+        delete p.products;
+      } else {
+        p.service = '[상담 문의] ' + (p.service || '');
+        p.mall = p.mall || '-';
+        if (p.email) p.message = '이메일: ' + p.email + '\n' + (p.message || '');
+        delete p.email;
+      }
+      p.submittedAt = new Date().toISOString();
+      function done(){ wrap.hidden = true; doneBox.hidden = false; form.reset(); }
+      if (!FORM_ENDPOINT) {
+        var body = '유형: ' + p.service + '\n기업명: ' + p.company + '\n담당자: ' + p.name + '\n연락처: ' + p.phone + '\n쇼핑몰 주소: ' + p.mall + '\n\n' + (p.message || '');
+        location.href = 'mailto:kldream.co@gmail.com?subject=' + encodeURIComponent('[KLDREAM 홈페이지] ' + p.service + ' - ' + p.company) + '&body=' + encodeURIComponent(body);
+        done(); var t = doneBox.querySelector('.form-done-text'); if (t) t.textContent = '이메일 앱이 열리면 전송 버튼을 눌러 주세요. 메일 앱이 열리지 않으면 kldream.co@gmail.com 또는 010-5352-1302로 연락 부탁드립니다.';
+        return;
+      }
+      btn.disabled = true; btn.textContent = '보내는 중…';
+      fetch(FORM_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(p) })
+        .then(function(){ done(); })
+        .catch(function(){ alert('전송에 실패했습니다. 010-5352-1302로 연락 부탁드립니다.'); })
+        .finally(function(){ btn.disabled = false; btn.textContent = label; });
+    });
+    area.querySelector('.form-reset').addEventListener('click', function(){ doneBox.hidden = true; wrap.hidden = false; });
   });
-  var reset = document.getElementById('form-reset');
-  if (reset) reset.addEventListener('click', function(){ document.getElementById('form-done').hidden = true; document.getElementById('form-wrap').hidden = false; });
 })();
