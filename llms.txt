@@ -23,3 +23,4 @@
 
 - [고객은 이제 AI에게 묻습니다. 우리 상품은 그 답변에 들어가 있을까요?](https://kldream.co.kr/insight-ai-search-content): AI 검색 시대에 상품 정보와 콘텐츠를 쌓아야 하는 이유
 - [식품 상세페이지, 꼭 들어가야 할 정보는 무엇일까요?](https://kldream.co.kr/insight-detail-page-essentials): 원산지·중량·소비기한·보관법 등 식품 상세페이지 필수 정보와 구매를 멈추게 하는 빈칸 점검 목록
+- [매출은 높은데 왜 이익이 안 남을까요?](https://kldream.co.kr/insight-revenue-vs-profit): 판매·결제 수수료, 광고비, 배송비, 반품·파손 손실로 보는 온라인 판매의 실제 남는 돈과 손익분기 광고수익률(ROAS) 계산법
